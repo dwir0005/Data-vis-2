@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EDM Around the World</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+</head>
+
+<body>
+  <header class="hero">
+    <div class="hero-box">
+      <h1>EDM Around the World</h1>
+      <p class="subtitle">Where people search for electronic music and what EDM sounds like</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+    <h2>What is EDM?</h2>
+    <p>
+      Electronic Dance Music, or EDM, is an important topic to analyse because it is not only a music genre, but also a global cultural movement. It is connected to clubs, festivals, DJs, online streaming, and youth music culture. By analysing EDM search interest and audio features, this project can show where electronic music is popular around the world and what kind of sound makes EDM recognisable.
+    </p>
+    <p>
+      EDM has developed over several decades. Electronic dance music can be traced back to disco and synth-based dance music in the 1970s, where drum machines and electronic instruments were used to create rhythms for the dancefloor. In the 1980s and 1990s, subgenres such as House, Techno, and Trance became more popular through club culture, warehouse parties, and rave scenes. By the 2000s and 2010s, EDM became more mainstream through international DJs, festivals, and online platforms. 
+    </p>
+    <p>
+      This project focuses on three EDM subgenres: House, Techno, and Trance. House music is strongly connected to Chicago club culture and uses repetitive beats and electronic rhythms. Techno developed from Detroit’s electronic music scene and is often linked to technology, synthesizers, and a more mechanical sound. Trance became popular in Europe in the 1990s and is known for repeating melodic phrases and a more uplifting or emotional sound. Comparing these subgenres helps show that EDM is not one single sound, but a group of related styles with different global patterns.
+    </p>
+  </section>
+
+    <section class="card">
+      <h2>Where is Electronic Dance Music searched the most?</h2>
+      <p>
+        This choropleth map shows Google Trends search interest for Electronic Dance Music by country.
+        Countries not listed in the Google Trends file are treated as 0 so the whole world remains visible.
+      </p>
+      <div id="edm_choropleth" class="chart chart-map"></div>
+    </section>
+
+    <section class="card">
+      <h2>Do electronic music subgenres attract attention in different places?</h2>
+      <p>
+        This bubble map compares search interest for House Music, Techno Music, and Trance.
+        Circle size shows search interest, while colour shows the subgenre.
+      </p>
+      <div id="subgenre_bubble_map" class="chart chart-map"></div>
+    </section>
+
+    <section class="card">
+      <h2>How did search interest change over time?</h2>
+      <p>
+        These lines compare weekly search interest for Electronic Dance Music and related subgenres.
+        If only one cleaned time file is available, the chart will still show the available trend.
+      </p>
+      <div id="multi_interest" class="chart"></div>
+    </section>
+
+    <section class="card">
+      <h2>Electronic Dance Music search trend</h2>
+      <p>
+        This smoothed area chart focuses only on Electronic Dance Music to make the overall pattern easier to see.
+      </p>
+      <div id="annotated_edm" class="chart"></div>
+    </section>
+
+    <section class="card">
+      <h2>What does EDM sound like on average?</h2>
+      <p>
+        This profile chart summarises the average Spotify audio features of the EDM track dataset.
+      </p>
+      <div id="audio_profile" class="chart"></div>
+    </section>
+
+    <section class="card">
+      <h2>Danceability, energy, and popularity</h2>
+      <p>
+        Every point is an EDM track. X shows danceability, Y shows energy, and size shows Spotify popularity.
+        Drag on the chart to brush an area.
+      </p>
+      <div id="scatter_brush" class="chart"></div>
+    </section>
+
+    <section class="card">
+      <h2>Which tempo ranges dominate EDM?</h2>
+      <p>
+        This ridgeline-style plot compares tempo distributions across release periods.
+      </p>
+      <div id="ridgeline_tempo" class="chart tall-chart"></div>
+    </section>
+
+    <section class="card">
+      <h2>Which artists have the highest average popularity?</h2>
+      <p>
+        Artists are ranked by average Spotify popularity. The chart prioritises artists with multiple tracks.
+      </p>
+      <div id="top_artists" class="chart tall-chart"></div>
+    </section>
+
+    <section class="card">
+      <h2>How have EDM audio features changed over time?</h2>
+      <p>
+        This heatmap shows average audio-feature values by release year.
+      </p>
+      <div id="heatmap_features" class="chart"></div>
+    </section>
+
+    <section class="card">
+      <h2>Is EDM darker or brighter in mood?</h2>
+      <p>
+        Valence represents musical mood, from darker or moodier tracks near 0 to happier or brighter tracks near 1.
+      </p>
+      <div id="valence_strip" class="chart"></div>
+    </section>
+
+    <section class="card">
+      <h2>Find tracks that match your EDM vibe</h2>
+      <p>
+        Move the sliders to choose your preferred danceability and energy level. Tracks close to that combination are highlighted.
+      </p>
+      <div id="vibe_finder" class="chart"></div>
+    </section>
+
+    <section class="card conclusion-card">
+      <h2>Final Insight</h2>
+      <p>
+        The Google Trends data shows where electronic music attracts search interest globally,
+        while the Spotify EDM dataset shows the sound behind that interest. Together, the visuals
+        show EDM as both a global online interest and a music style shaped by energy, danceability,
+        tempo, and mood.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Created by Darren Matthew | Data sources: Kaggle EDM Spotify Dataset and Google Trends</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
